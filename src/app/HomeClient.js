@@ -254,7 +254,7 @@ export default function HomeClient() {
           <div className="relative z-10 w-full max-w-[80rem] px-4 mx-auto">
             <Cover textColor={BASE_TEXT} />
           </div>
-          <div className="absolute bottom-[-2vh] left-0 w-full h-[12vh] pointer-events-none z-0 flex">
+          <div className="absolute bottom-0 left-0 w-full h-[3vh] pointer-events-none z-0 flex">
             <div
               className="w-[44.27%] h-full"
               style={{
