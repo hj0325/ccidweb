@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ABOUT_SECTIONS } from "./aboutData";
 import { pxGrotesk } from "@/fonts/fonts";
+import CanvasKeyedImage from "./CanvasKeyedImage";
 
 export default function AboutIntro({ activeId, onChange, aboutStyle = 2 }) {
   const [displayId, setDisplayId] = useState(activeId);
@@ -33,6 +34,7 @@ export default function AboutIntro({ activeId, onChange, aboutStyle = 2 }) {
   const paragraphs2 = [safeParagraphs[0] || "", safeParagraphs[1] || ""].filter(Boolean);
   const leftParagraph = paragraphs2[0] || "";
   const rightParagraph = paragraphs2[1] || "";
+  const showSectorsImage = displayId === "sectors";
 
   return (
     <div className={`w-full relative z-10 ${pxGrotesk.className}`}>
@@ -73,46 +75,30 @@ export default function AboutIntro({ activeId, onChange, aboutStyle = 2 }) {
           <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
             {leftParagraph ? <p className="text-[16px] leading-[1.45]">{leftParagraph}</p> : null}
             {rightParagraph ? (
-              <p className="text-[15px] leading-[1.45]">{rightParagraph}</p>
+              <p className="text-[15px] leading-[1.6]">{rightParagraph}</p>
             ) : null}
           </div>
 
-          <div className={`w-full lg:pb-[5vh] ${displayId === "who" ? "mt-10" : "mt-14"}`}>
-            {displayId === "who" ? (
-              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="w-full aspect-[16/9] relative overflow-hidden">
-                  <img src="/img/about_1.png" alt="About 1" className="object-cover w-full h-full" />
-                </div>
-                <div className="w-full aspect-[16/9] relative overflow-hidden">
-                  <img src="/img/about_2.png" alt="About 2" className="object-cover w-full h-full" />
-                </div>
-              </div>
-            ) : displayId === "sectors" ? (
-              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="w-full aspect-[16/9] relative overflow-hidden">
-                  <img src="/img/about_3.png" alt="About 3" className="w-full h-full object-cover" />
-                </div>
+          {showSectorsImage ? (
+            <div className="w-full lg:pb-[5vh] mt-14">
+              {/* Match the same 2-col grid as the text; image aligns to English column width */}
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                <CanvasKeyedImage
+                  src="/img/about_3.png"
+                  alt="Sectors We Serve"
+                  className="w-full max-h-[42vh] overflow-visible"
+                  mediaClassName="origin-top-left [transform:translateX(-15%)_translateY(-2%)_scale(1.24)]"
+                  keyMin={235}
+                  chromaTolerance={34}
+                  gamma={1.35}
+                  trim
+                  trimPadding={2}
+                  trimAlphaThreshold={12}
+                />
                 <div className="hidden md:block" />
               </div>
-            ) : (
-              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="w-full aspect-[16/9] relative overflow-hidden">
-                  <img
-                    src="/img/about_4.png"
-                    alt="About 4"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-                <div className="w-full aspect-[16/9] relative overflow-hidden">
-                  <img
-                    src="/img/about_5.png"
-                    alt="About 5"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              </div>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
