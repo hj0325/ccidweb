@@ -355,8 +355,8 @@ export default function HomeClient() {
                 "linear-gradient(to bottom, rgba(240,240,236,0.9) 0%, rgba(240,240,236,0.45) 55%, rgba(240,240,236,0.12) 80%, transparent 100%)",
             }}
           />
-          <Contact borderRadius={borderRadius} sectionOn={sectionOn} />
-          <footer className="transition duration-500 text-primaryB absolute bottom-0 left-0 w-full h-auto text-center p-4 md:p-8 font-[400] leading-[1.5] text-[2.6vw] md:text-[1.8vw] lg:text-[0.9vw] xl:text-[0.75vw]">
+          <Contact borderRadius={borderRadius} sectionOn={sectionOn} colorPalette={colorPalette} />
+          <footer className="transition duration-500 text-white absolute bottom-0 left-0 w-full h-auto text-center p-4 md:p-8 font-[400] leading-[1.5] text-[2.6vw] md:text-[1.8vw] lg:text-[0.9vw] xl:text-[0.75vw]">
             {aboutInfo?.[0]?.[3] || "© 2025. All rights reserved."}
           </footer>
         </section>

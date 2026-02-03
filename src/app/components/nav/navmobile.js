@@ -17,7 +17,7 @@ export default function Navmobile({ sectionOn }) {
   };
 
   const burgerStyle = `w-5 border-t-2 transition-all duration-300 transform ${
-    sectionOn === "cover" ? "border-white" : ""
+    sectionOn === "cover" || sectionOn === "contact" ? "border-white" : "border-[#0f0f13]"
   }`;
 
   return (
@@ -28,17 +28,17 @@ export default function Navmobile({ sectionOn }) {
       >
         <div
           className={`${burgerStyle} origin-top-left ${
-            isOpen ? "rotate-45 border-white" : "border-[#0f0f13]"
+            isOpen ? "rotate-45 border-white" : sectionOn === "contact" ? "border-white" : "border-[#0f0f13]"
           } `}
         ></div>
         <div
           className={`${burgerStyle} ${
-            isOpen ? "opacity-0" : "border-[#0f0f13]"
+            isOpen ? "opacity-0" : sectionOn === "contact" ? "border-white" : "border-[#0f0f13]"
           } `}
         ></div>
         <div
           className={`${burgerStyle} origin-bottom-left ${
-            isOpen ? "-rotate-45 border-white" : "border-[#0f0f13]"
+            isOpen ? "-rotate-45 border-white" : sectionOn === "contact" ? "border-white" : "border-[#0f0f13]"
           } `}
         ></div>
       </button>

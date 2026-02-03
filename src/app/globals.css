@@ -68,6 +68,39 @@ html {
   }
 }
 
+/* Contact 이메일 글로우 (SVG filter + gradient text) */
+@property --k {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.contact-email-glow {
+  background: linear-gradient(
+    90deg,
+    hsl(calc(var(--k) * 1turn), 95%, 65%),
+    hsl(calc(var(--k) * 1turn + 90deg), 95%, 65%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#contactGlow);
+  animation: contactEmailGlowK 4s linear infinite;
+}
+
+@keyframes contactEmailGlowK {
+  to {
+    --k: 1;
+  }
+}
+
+svg.contact-glow-svg {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 @keyframes gradientBorder {
   0% {
     border-image-source: linear-gradient(to right, #a778e8, #fff);

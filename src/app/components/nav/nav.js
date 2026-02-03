@@ -82,7 +82,9 @@ export default function Nav({ sectionOn }) {
             } ${
               sectionOn === "cover"
                 ? "border-transparent group-hover:border-primaryW/80"
-                : "border-primaryB/60"
+                : sectionOn === "contact"
+                  ? "border-white/60 group-hover:border-white/80"
+                  : "border-primaryB/60"
             }`}
             style={{
               height: `${boxHeight}px`,
@@ -110,7 +112,9 @@ export default function Nav({ sectionOn }) {
                 className={`transition-all mx-3 duration-300 ${
                   sectionOn === "cover"
                     ? "text-primaryW/85 hover:text-primaryW opacity-90 hover:opacity-100"
-                    : "text-primaryB opacity-70 hover:opacity-100"
+                    : sectionOn === "contact"
+                      ? "text-white/85 hover:text-white opacity-90 hover:opacity-100"
+                      : "text-primaryB opacity-70 hover:opacity-100"
                 }`}
                 onClick={(e) => {
                   e.preventDefault();
